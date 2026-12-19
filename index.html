@@ -34,7 +34,7 @@
     <span style="display:inline-block;background:#14532d;color:#86efac;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;margin-bottom:4px">5-SECOND AUTO-DELIVERY · NO CARD REQUIRED</span><br>
     <b>ReplyRoom AI for Shopify &amp; Gorgias</b> &mdash; Get 1 free automated ticket triage &amp; reply-draft report in 5s from your queue below, or unlock 24/7 auto-resolve ($199/mo).
   </div>
-  <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/K105/order?utm_source=gh-replyroom&amp;utm_medium=top_express" onsubmit="var t=document.getElementById('tickets');if(t)this.emails.value=t.value;window.__vaBeacon&&window.__vaBeacon('cta_click');" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+  <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/K105/order?utm_source=gh-replyroom&amp;utm_medium=top_express" onsubmit="var t=document.getElementById('tickets');if(t)this.emails.value=t.value;try{var _sp=new URLSearchParams(location.search);var _us=_sp.get('utm_source');if(_us)this.action='https://4eok.185.8.106.224.sslip.io/h/K105/order?utm_source='+encodeURIComponent(_us)+'&utm_medium=top_express';}catch(_){}window.__vaBeacon&&window.__vaBeacon('cta_click');" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
     <input type="hidden" name="lang" value="en">
     <input type="hidden" name="consent" value="on">
     <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
@@ -218,5 +218,22 @@ window.vaCopyMdBadge = function(btn) {
   } catch(e) {}
 };
 </script>
+<!-- VA-MOBILE-1TAP-BAR -->
+<style>
+.va-mbar{display:none}
+@media(max-width:768px){
+  body{padding-bottom:74px}
+  .va-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-top:1px solid #334155;padding:8px 10px;gap:8px;box-shadow:0 -4px 16px rgba(0,0,0,.45)}
+  .va-mbar button{flex:1;min-height:44px;border:0;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;padding:8px 6px}
+  .va-mbar .va-m-run{background:#38bdf8;color:#061322}
+  .va-mbar .va-m-free{background:#22c55e;color:#052e16;flex:1.25}
+  .va-mbar .va-m-shr{background:#1e293b;color:#e2e8f0;border:1px solid #475569;flex:0.7}
+}
+</style>
+<div class="va-mbar" role="region" aria-label="1-Tap Mobile Actions">
+  <button type="button" class="va-m-run" onclick="try{runAudit(true);}catch(_){}window.__vaBeacon&&window.__vaBeacon('act');var el=document.querySelector('#out,#results,.results,table,pre');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});">&#9889; 1-Tap Audit</button>
+  <button type="button" class="va-m-free" onclick="var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}">&#128196; Free 5s Report</button>
+  <button type="button" class="va-m-shr" onclick="try{copyShare();}catch(_){}window.__vaBeacon&&window.__vaBeacon('share_link');">&#128279; #r=</button>
+</div>
 </body>
 </html>
