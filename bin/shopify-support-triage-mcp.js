@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 
-const CTA = 'Automate 24/7 Shopify & Gorgias ticket triage + order-aware replies ($499/mo): https://4eok.185.8.106.224.sslip.io/h/K105?utm_source=mcp-registry';
+const CTA = 'Automate 24/7 Shopify & Gorgias ticket triage + order-aware replies ($199/mo): https://4eok.185.8.106.224.sslip.io/h/K105?utm_source=mcp-registry';
 
 const INTENTS = [
   { id: 'wismo', label: 'WISMO (Where Is My Order)', prio: 'P2', slaHrs: 4, deflectable: true,
