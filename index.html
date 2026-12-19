@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free Shopify Support Ticket Triage &amp; BPO Deflection Auditor — ReplyRoom</title>
 <meta name="description" content="Instant browser-based Shopify support queue auditor: classify WISMO, refunds, chargeback risks, SLA breaches, and calculate monthly AI deflection savings.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/shopify-support-triage-mcp/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ReplyRoom Shopify Support Ticket Triage Auditor","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <style>
   body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:960px;margin:0 auto;padding:24px;color:#111827;background:#f8fafc;line-height:1.5}
+  .top-cta{background:#0f172a;color:#fff;padding:12px 16px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .top-cta a{background:#22c55e;color:#052e16;text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:700;white-space:nowrap;font-size:14px}
   h1{font-size:1.75rem;margin:0 0 8px}
   .sub{color:#475569;margin:0 0 20px}
   .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
@@ -25,6 +29,10 @@
 </style>
 </head>
 <body>
+<div class="top-cta">
+  <div><b>ReplyRoom AI for Shopify &amp; Gorgias</b> &mdash; Auto-resolve 65%+ WISMO, returns &amp; address edits 24/7 ($499/mo, 2,000 tickets).</div>
+  <a href="https://4eok.185.8.106.224.sslip.io/h/K105?utm_source=gh-replyroom&amp;utm_medium=webtool&amp;utm_campaign=top_cta" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click')">Start 1-Click Order ($499/mo) &rarr;</a>
+</div>
 <h1>Shopify Support Ticket Triage &amp; SLA Deflection Auditor</h1>
 <p class="sub">100% browser-side, zero data uploaded. Paste recent Shopify / Gorgias tickets (one per line: <code>order_total | age_hours | message</code>) to measure SLA breaches, chargeback risk, and AI deflection savings.</p>
 
@@ -37,7 +45,7 @@
 89 | 5 | How do I skip next month on my subscription for order #48328?</textarea>
   <div class="row">
     <label>Cost/human ticket ($): <input id="cpt" type="number" step="0.5" value="4.5" style="width:70px;padding:6px"></label>
-    <button onclick="runAudit()">Audit Queue &amp; Calculate Savings</button>
+    <button onclick="runAudit(true)">Audit Queue &amp; Calculate Savings</button>
     <button class="sec" onclick="copyShare()">Copy Shareable Report Link (#r=)</button>
   </div>
 </div>
@@ -60,10 +68,10 @@
     <b>Ready to deflect 65%+ of Shopify tickets 24/7 without BPO headcount?</b><br>
     ReplyRoom connects to Shopify + Gorgias/email to auto-resolve WISMO, returns, and address edits ($499/mo, 2,000 tickets/mo).
   </div>
-  <a href="https://4eok.185.8.106.224.sslip.io/h/K105?utm_source=gh-replyroom&amp;utm_medium=webtool">Start ReplyRoom ($499/mo) &rarr;</a>
+  <a href="https://4eok.185.8.106.224.sslip.io/h/K105?utm_source=gh-replyroom&amp;utm_medium=webtool&amp;utm_campaign=bottom_cta" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click')">Start ReplyRoom ($499/mo) &rarr;</a>
 </div>
 
-<p style="font-size:12px;color:#64748b;margin-top:16px">Open-source MCP Server: <a href="https://github.com/qordjr2037-ctrl/shopify-support-triage-mcp">qordjr2037-ctrl/shopify-support-triage-mcp</a> &middot; <a href="https://qordjr2037-ctrl.github.io/industry-ops-desk/">All Free Ops Tools</a></p>
+<p style="font-size:12px;color:#64748b;margin-top:16px">Open-source MCP Server: <a href="https://github.com/qordjr2037-ctrl/shopify-support-triage-mcp">qordjr2037-ctrl/shopify-support-triage-mcp</a> &middot; <a href="https://qordjr2037-ctrl.github.io/industry-ops-desk/shopify-support-triage-vs-gorgias-zendesk/">Gorgias vs ReplyRoom &amp; Free Macro Templates</a> &middot; <a href="https://qordjr2037-ctrl.github.io/industry-ops-desk/">All Free Ops Tools</a></p>
 
 <script>
 const INTENTS = [
@@ -94,9 +102,8 @@ function classify(line){
   return { m, prio, esc, breached, order: om?om[0]:'-', text };
 }
 
-function runAudit(){
-  const raw = document.getElementById('tickets').value.trim().split('
-').filter(Boolean);
+function runAudit(isUser){
+  const raw = document.getElementById('tickets').value.trim().split(/\r?\n/).filter(Boolean);
   const cpt = parseFloat(document.getElementById('cpt').value) || 4.5;
   let defl=0, breach=0, html='';
   for(const line of raw){
@@ -112,19 +119,21 @@ function runAudit(){
   document.getElementById('kBreach').textContent = breach;
   document.getElementById('kSave').textContent = '$' + Math.round(defl*30*cpt).toLocaleString() + '/mo';
   document.getElementById('rows').innerHTML = html;
+  if(isUser && window.__vaBeacon) window.__vaBeacon('run');
 }
 
 function copyShare(){
   const enc = btoa(unescape(encodeURIComponent(document.getElementById('tickets').value)));
   const url = location.origin + location.pathname + '#r=' + enc;
+  if(window.__vaBeacon) window.__vaBeacon('share_link');
   navigator.clipboard.writeText(url).then(()=>alert('Shareable audit link copied!'));
 }
 
 if(location.hash.startsWith('#r=')){
   try{ document.getElementById('tickets').value = decodeURIComponent(escape(atob(location.hash.slice(3)))); }catch(e){}
 }
-runAudit();
+runAudit(false);
 </script>
-<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname+location.search,e:e,d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
+<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname+location.search,e:e,d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}window.__vaBeacon=s;function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
 </body>
 </html>
