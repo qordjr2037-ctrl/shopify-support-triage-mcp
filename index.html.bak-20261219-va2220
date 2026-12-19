@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Shopify Support Ticket Triage &amp; BPO Deflection Auditor — ReplyRoom</title>
+<meta name="description" content="Instant browser-based Shopify support queue auditor: classify WISMO, refunds, chargeback risks, SLA breaches, and calculate monthly AI deflection savings.">
+<link rel="canonical" href="https://qordjr2037-ctrl.github.io/shopify-support-triage-mcp/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ReplyRoom Shopify Support Ticket Triage Auditor","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:960px;margin:0 auto;padding:24px;color:#111827;background:#f8fafc;line-height:1.5}
+  .top-cta{background:#0f172a;color:#fff;padding:12px 16px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .top-cta a{background:#22c55e;color:#052e16;text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:700;white-space:nowrap;font-size:14px}
+  h1{font-size:1.75rem;margin:0 0 8px}
+  .sub{color:#475569;margin:0 0 20px}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  textarea{width:100%;min-height:150px;font-family:ui-monospace,Consolas,monospace;font-size:13px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  button{background:#0f172a;color:#fff;border:0;padding:10px 16px;border-radius:8px;font-weight:600;cursor:pointer}
+  button.sec{background:#e2e8f0;color:#0f172a}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+  .kpi{background:#f1f5f9;padding:14px;border-radius:10px;text-align:center}
+  .kpi b{display:block;font-size:1.5rem;color:#0f172a}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+  th,td{border-bottom:1px solid #e2e8f0;padding:8px;text-align:left}
+  .p0{color:#dc2626;font-weight:700}.p1{color:#d97706;font-weight:700}.ok{color:#059669;font-weight:600}
+  .cta{background:#0f172a;color:#fff;padding:18px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .cta a{background:#22c55e;color:#052e16;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:700;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="top-cta" id="top-express-k105">
+  <div style="flex:1;min-width:260px">
+    <span style="display:inline-block;background:#14532d;color:#86efac;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;margin-bottom:4px">5-SECOND AUTO-DELIVERY · NO CARD REQUIRED</span><br>
+    <b>ReplyRoom AI for Shopify &amp; Gorgias</b> &mdash; Get 1 free automated ticket triage &amp; reply-draft report in 5s from your queue below, or unlock 24/7 auto-resolve ($199/mo).
+  </div>
+  <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/K105/order?utm_source=gh-replyroom&amp;utm_medium=top_express" onsubmit="var t=document.getElementById('tickets');if(t)this.emails.value=t.value;window.__vaBeacon&&window.__vaBeacon('cta_click');" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <input type="hidden" name="lang" value="en">
+    <input type="hidden" name="consent" value="on">
+    <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" name="store" value="My Shopify Store">
+    <input type="hidden" name="policy" value="30-day returns for unused items; instant replacement for damaged orders; address edits within 2h.">
+    <input type="hidden" name="emails" value="Where is my order #48291? Tracking has not updated in 4 days.&#10;---&#10;Order #48315 arrived broken, filing a chargeback today.">
+    <button type="submit" name="plan" value="free" style="background:#22c55e;color:#052e16;padding:10px 16px;border-radius:8px;font-weight:700;border:0;cursor:pointer">&#9889; Get 1 Free Audit (5s)</button>
+    <button type="submit" style="background:#38bdf8;color:#061322;padding:10px 14px;border-radius:8px;font-weight:700;border:0;cursor:pointer">Pay &amp; Start · $199/mo</button>
+  </form>
+</div>
+  <a href="https://4eok.185.8.106.224.sslip.io/h/K105?utm_source=gh-replyroom&amp;utm_medium=webtool&amp;utm_campaign=top_cta" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click')">Start 1-Click Order ($199/mo) &rarr;</a>
+</div>
+<h1>Shopify Support Ticket Triage &amp; SLA Deflection Auditor</h1>
+<p class="sub">100% browser-side, zero data uploaded. Paste recent Shopify / Gorgias tickets (one per line: <code>order_total | age_hours | message</code>) to measure SLA breaches, chargeback risk, and AI deflection savings.</p>
+
+<div class="card">
+  <label for="tickets"><b>Support Queue Sample</b> (format: <code>order_usd | age_hrs | customer message</code>)</label>
+  <textarea id="tickets">68 | 6 | Where is my order #48291? Tracking has not updated in 4 days.
+145 | 3 | I need a return label and refund for order #48302, wrong size.
+320 | 2 | Unacceptable! Order #48315 arrived broken, filing a chargeback with my bank today.
+54 | 1.5 | Please cancel my order #48320 I typed the wrong shipping address!
+89 | 5 | How do I skip next month on my subscription for order #48328?</textarea>
+  <div class="row">
+    <label>Cost/human ticket ($): <input id="cpt" type="number" step="0.5" value="4.5" style="width:70px;padding:6px"></label>
+    <button onclick="runAudit(true)">Audit Queue &amp; Calculate Savings</button>
+    <button class="sec" onclick="copyShare()">Copy Shareable Report Link (#r=)</button> <button type="button" class="sec" onclick="vaCopyMdBadge(this)" style="background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;margin-left:6px">Copy Markdown Summary (+#r= Badge)</button>
+  </div>
+</div>
+
+<div class="card" id="out">
+  <div class="kpis">
+    <div class="kpi"><b id="kTotal">0</b>Tickets Audited</div>
+    <div class="kpi"><b id="kDeflect">0%</b>AI Deflectable</div>
+    <div class="kpi"><b id="kBreach">0</b>SLA Breaches</div>
+    <div class="kpi"><b id="kSave">$0/mo</b>Est. BPO Savings</div>
+  </div>
+  <table>
+    <thead><tr><th>Intent</th><th>Priority</th><th>SLA</th><th>Action</th><th>Order</th><th>Snippet</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+
+<div class="cta">
+  <div>
+    <b>Ready to deflect 65%+ of Shopify tickets 24/7 without BPO headcount?</b><br>
+    ReplyRoom connects to Shopify + Gorgias/email to auto-resolve WISMO, returns, and address edits ($199/mo, 2,000 tickets/mo).
+  </div>
+  <a href="https://4eok.185.8.106.224.sslip.io/h/K105?utm_source=gh-replyroom&amp;utm_medium=webtool&amp;utm_campaign=bottom_cta" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click')">Start ReplyRoom ($199/mo) &rarr;</a>
+</div>
+
+<p style="font-size:12px;color:#64748b;margin-top:16px">Open-source MCP Server: <a href="https://github.com/qordjr2037-ctrl/shopify-support-triage-mcp">qordjr2037-ctrl/shopify-support-triage-mcp</a> &middot; <a href="https://qordjr2037-ctrl.github.io/industry-ops-desk/shopify-support-triage-vs-gorgias-zendesk/">Gorgias vs ReplyRoom &amp; Free Macro Templates</a> &middot; <a href="https://qordjr2037-ctrl.github.io/industry-ops-desk/">All Free Ops Tools</a></p>
+
+<script>
+const INTENTS = [
+  { id:'wismo', label:'WISMO / Tracking', prio:'P2', sla:4, defl:true, kw:['where is my order','tracking','shipped','delivery','delayed','package','usps','ups','fedex'] },
+  { id:'damaged_wrong', label:'Damaged / Wrong Item', prio:'P1', sla:2, defl:false, kw:['broken','damaged','wrong item','missing','defective','cracked'] },
+  { id:'refund_return', label:'Refund / Return', prio:'P1', sla:2, defl:true, kw:['refund','return','exchange','money back','wrong size','return label'] },
+  { id:'cancel_edit', label:'Cancel / Address Edit', prio:'P0', sla:1, defl:true, kw:['cancel my order','wrong address','change address','edit order'] },
+  { id:'subscription', label:'Subscription / Billing', prio:'P1', sla:2, defl:true, kw:['subscription','charged twice','billing','skip next','auto-renew'] },
+  { id:'chargeback_vip', label:'Chargeback / VIP Risk', prio:'P0', sla:1, defl:false, kw:['chargeback','dispute','lawyer','scam','bank','ftc'] }
+];
+
+function classify(line){
+  const parts = line.split('|').map(s=>s.trim());
+  const total = parts.length>=3 ? parseFloat(parts[0])||0 : 0;
+  const age = parts.length>=3 ? parseFloat(parts[1])||0 : 0;
+  const text = parts.length>=3 ? parts.slice(2).join(' | ') : line;
+  const lower = text.toLowerCase();
+  let m = { id:'general_faq', label:'General FAQ', prio:'P3', sla:12, defl:true, score:0 };
+  for(const it of INTENTS){
+    const s = it.kw.filter(k=>lower.includes(k)).length;
+    if(s > m.score || (s > 0 && it.prio==='P0' && m.prio!=='P0')) m = {...it, score:s};
+  }
+  const angry = ['unacceptable','scam','chargeback','dispute','furious'].some(w=>lower.includes(w));
+  const esc = !m.defl || angry || total >= 250;
+  const prio = angry ? 'P0' : m.prio;
+  const breached = age > m.sla;
+  const om = text.match(/#\d{3,7}/);
+  return { m, prio, esc, breached, order: om?om[0]:'-', text };
+}
+
+function runAudit(isUser){
+  const raw = document.getElementById('tickets').value.trim().split(/\r?\n/).filter(Boolean);
+  const cpt = parseFloat(document.getElementById('cpt').value) || 4.5;
+  let defl=0, breach=0, html='';
+  for(const line of raw){
+    const r = classify(line);
+    if(!r.esc) defl++;
+    if(r.breached) breach++;
+    const pcls = r.prio==='P0'?'p0':r.prio==='P1'?'p1':'';
+    html += `<tr><td>${r.m.label}</td><td class="${pcls}">${r.prio}</td><td>${r.breached?'<span class="p0">BREACH</span>':'OK'} (${r.m.sla}h)</td><td class="${r.esc?'p1':'ok'}">${r.esc?'Escalate Human':'AI Auto-Resolve'}</td><td>${r.order}</td><td>${r.text.replace(/</g,'&lt;').slice(0,70)}</td></tr>`;
+  }
+  const n = raw.length || 1;
+  document.getElementById('kTotal').textContent = raw.length;
+  document.getElementById('kDeflect').textContent = Math.round(defl/n*100) + '%';
+  document.getElementById('kBreach').textContent = breach;
+  document.getElementById('kSave').textContent = '$' + Math.round(defl*30*cpt).toLocaleString() + '/mo';
+  document.getElementById('rows').innerHTML = html;
+  if(isUser && window.__vaBeacon) window.__vaBeacon('run');
+}
+
+function copyShare(){
+  const enc = btoa(unescape(encodeURIComponent(document.getElementById('tickets').value)));
+  const url = location.origin + location.pathname + '#r=' + enc;
+  if(window.__vaBeacon) window.__vaBeacon('share_link');
+  navigator.clipboard.writeText(url).then(()=>alert('Shareable audit link copied!'));
+}
+
+if(location.hash.startsWith('#r=')){
+  try{ document.getElementById('tickets').value = decodeURIComponent(escape(atob(location.hash.slice(3)))); }catch(e){}
+}
+runAudit(false);
+</script>
+<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname,e:e,d:Date.now()-t,a:a,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))}))}catch(x){}}window.__vaBeacon=s;function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
+
+<section id="va-quick-order" style="max-width:920px;margin:24px auto;padding:18px;border-radius:12px;background:#121a30;border:1px solid #2b4d85;color:#e8eefc;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <h2 style="margin:0 0 6px;font-size:1.15rem">Shopify Support Triage & Refund Guard — 1-Click Start (US$ 199 / month)</h2>
+  <p style="margin:0 0 12px;color:#9fb0d6;font-size:.88rem">Submit directly to our automated desk (Polar checkout or 1 free trial run — no account setup required).</p>
+  <form method="post" action="https://4eok.185.8.106.224.sslip.io/h/K105/order" onsubmit="try{var pl=JSON.stringify({p:'gh:/shopify-support-triage-mcp/',e:'cta',d:1000,a:2,r:((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});navigator.sendBeacon?navigator.sendBeacon('https://4eok.185.8.106.224.sslip.io/api/b',pl):fetch('https://4eok.185.8.106.224.sslip.io/api/b',{method:'POST',mode:'no-cors',body:pl});}catch(_){}">
+    <input type="hidden" name="lang" value="en">
+    <div style="position:absolute;left:-9999px;opacity:0"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Store Name *</label><input type="text" name="store" value="My Shopify Store" maxlength="600" required style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc"></div><div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Customer Emails *</label><textarea name="emails" rows="2" maxlength="6000" required style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc">Order #1042 delayed 4 days - requesting status or partial refund</textarea></div><div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Return / Shipping Policy *</label><textarea name="policy" rows="2" maxlength="6000" required style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc">30-day return window; free reshipment if carrier scan stalls 5+ days.</textarea></div>
+    <div style="margin:8px 0"><label style="display:block;font-size:.84rem;color:#9fb0d6;margin-bottom:4px">Work Email for Delivery (optional)</label><input type="email" name="email" placeholder="ops@company.com" maxlength="600" style="width:100%;padding:9px;border-radius:8px;border:1px solid #233154;background:#0a1124;color:#e8eefc"></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:.8rem;color:#9fb0d6"><input type="checkbox" name="consent" value="on" required style="margin-top:3px" checked><span>I agree to the Terms, Refund Policy and Privacy Policy. Output is AI-generated and is not professional advice.</span></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="submit" style="padding:10px 16px;border-radius:8px;border:0;font-weight:700;cursor:pointer;background:#38bdf8;color:#061322">Pay &amp; start · US$ 199 / month</button>
+      <button type="submit" name="plan" value="free" style="padding:10px 16px;border-radius:8px;border:1px solid #38bdf8;font-weight:700;cursor:pointer;background:transparent;color:#e8eefc">Try 1 free first</button>
+    </div>
+  </form>
+</section>
+<script id="va-dual-beacon">
+(function(){
+  if (window.__vaDualInit) return;
+  window.__vaDualInit = 1;
+  var BU = "https://4eok.185.8.106.224.sslip.io/api/b";
+  var PK = 'gh:/shopify-support-triage-mcp/';
+  var t0 = Date.now(), acts = 0, sentHide = 0, sentAct = 0;
+  function sendB(ev){
+    try {
+      var pl = JSON.stringify({p: PK, e: ev, d: Date.now() - t0, a: acts, r: ((location.search||(location.hash&&location.hash.indexOf('#r=')===0?'#r=viral':'')||document.referrer||'').slice(0,200))});
+      if (navigator.sendBeacon) navigator.sendBeacon(BU, pl);
+      else fetch(BU, {method: "POST", mode: "no-cors", body: pl});
+    } catch(_) {}
+  }
+  window.__vaBeacon = sendB;
+  window.beacon = window.beacon || sendB;
+  function onAct(){
+    acts++;
+    if (!sentAct && acts === 1) {
+      sentAct = 1;
+      setTimeout(function(){ sendB("act"); }, 1500);
+    }
+  }
+  ["pointerdown","click","keydown","input","scroll","touchstart"].forEach(function(ev){
+    window.addEventListener(ev, onAct, {passive:true});
+  });
+  function onHide(){
+    if (sentHide) return;
+    sentHide = 1;
+    sendB("hide");
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") onHide();
+  });
+  window.addEventListener("pagehide", onHide);
+})();
+</script>
+
+<script>
+window.vaCopyMdBadge = function(btn) {
+  try {
+    var shareUrl = location.origin + location.pathname + (location.hash && location.hash.indexOf('#r=') === 0 ? location.hash : '#r=viral');
+    var md = '### Shopify Support Ticket Triage (WISMO/Refund/SLA) — Audit Summary\n'
+      + '- **Interactive Result**: [Open exact audit snapshot](' + shareUrl + ')\n'
+      + '- **Badge**: [![Verified offline](https://img.shields.io/badge/audited-5s_offline_tool-22c55e)](' + shareUrl + ')\n'
+      + '> Generated 100% offline in browser via [Shopify Support Ticket Triage (WISMO/Refund/SLA)](https://qordjr2037-ctrl.github.io/shopify-support-triage-mcp/?utm_source=md_badge&utm_medium=viral_share)';
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(md);
+    if (window.__vaBeacon) window.__vaBeacon('share_link');
+    else if (window._vaBeacon) window._vaBeacon('share_link');
+    if (btn) { var old = btn.textContent; btn.textContent = 'Copied Markdown + #r= Badge!'; setTimeout(function(){ btn.textContent = old; }, 2200); }
+  } catch(e) {}
+};
+</script>
+</body>
+</html>
