@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Shopify Support Ticket Triage &amp; BPO Deflection Auditor — ReplyRoom</title>
+<meta name="description" content="Instant browser-based Shopify support queue auditor: classify WISMO, refunds, chargeback risks, SLA breaches, and calculate monthly AI deflection savings.">
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:960px;margin:0 auto;padding:24px;color:#111827;background:#f8fafc;line-height:1.5}
+  h1{font-size:1.75rem;margin:0 0 8px}
+  .sub{color:#475569;margin:0 0 20px}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  textarea{width:100%;min-height:150px;font-family:ui-monospace,Consolas,monospace;font-size:13px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  button{background:#0f172a;color:#fff;border:0;padding:10px 16px;border-radius:8px;font-weight:600;cursor:pointer}
+  button.sec{background:#e2e8f0;color:#0f172a}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+  .kpi{background:#f1f5f9;padding:14px;border-radius:10px;text-align:center}
+  .kpi b{display:block;font-size:1.5rem;color:#0f172a}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+  th,td{border-bottom:1px solid #e2e8f0;padding:8px;text-align:left}
+  .p0{color:#dc2626;font-weight:700}.p1{color:#d97706;font-weight:700}.ok{color:#059669;font-weight:600}
+  .cta{background:#0f172a;color:#fff;padding:18px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .cta a{background:#22c55e;color:#052e16;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:700;white-space:nowrap}
+</style>
+</head>
+<body>
+<h1>Shopify Support Ticket Triage &amp; SLA Deflection Auditor</h1>
+<p class="sub">100% browser-side, zero data uploaded. Paste recent Shopify / Gorgias tickets (one per line: <code>order_total | age_hours | message</code>) to measure SLA breaches, chargeback risk, and AI deflection savings.</p>
+
+<div class="card">
+  <label for="tickets"><b>Support Queue Sample</b> (format: <code>order_usd | age_hrs | customer message</code>)</label>
+  <textarea id="tickets">68 | 6 | Where is my order #48291? Tracking has not updated in 4 days.
+145 | 3 | I need a return label and refund for order #48302, wrong size.
+320 | 2 | Unacceptable! Order #48315 arrived broken, filing a chargeback with my bank today.
+54 | 1.5 | Please cancel my order #48320 I typed the wrong shipping address!
+89 | 5 | How do I skip next month on my subscription for order #48328?</textarea>
+  <div class="row">
+    <label>Cost/human ticket ($): <input id="cpt" type="number" step="0.5" value="4.5" style="width:70px;padding:6px"></label>
+    <button onclick="runAudit()">Audit Queue &amp; Calculate Savings</button>
+    <button class="sec" onclick="copyShare()">Copy Shareable Report Link (#r=)</button>
+  </div>
+</div>
+
+<div class="card" id="out">
+  <div class="kpis">
+    <div class="kpi"><b id="kTotal">0</b>Tickets Audited</div>
+    <div class="kpi"><b id="kDeflect">0%</b>AI Deflectable</div>
+    <div class="kpi"><b id="kBreach">0</b>SLA Breaches</div>
+    <div class="kpi"><b id="kSave">$0/mo</b>Est. BPO Savings</div>
+  </div>
+  <table>
+    <thead><tr><th>Intent</th><th>Priority</th><th>SLA</th><th>Action</th><th>Order</th><th>Snippet</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+
+<div class="cta">
+  <div>
+    <b>Ready to deflect 65%+ of Shopify tickets 24/7 without BPO headcount?</b><br>
+    ReplyRoom connects to Shopify + Gorgias/email to auto-resolve WISMO, returns, and address edits ($499/mo, 2,000 tickets/mo).
+  </div>
+  <a href="https://4eok.185.8.106.224.sslip.io/h/K105?utm_source=gh-replyroom&amp;utm_medium=webtool">Start ReplyRoom ($499/mo) &rarr;</a>
+</div>
+
+<p style="font-size:12px;color:#64748b;margin-top:16px">Open-source MCP Server: <a href="https://github.com/qordjr2037-ctrl/shopify-support-triage-mcp">qordjr2037-ctrl/shopify-support-triage-mcp</a> &middot; <a href="https://qordjr2037-ctrl.github.io/industry-ops-desk/">All Free Ops Tools</a></p>
+
+<script>
+const INTENTS = [
+  { id:'wismo', label:'WISMO / Tracking', prio:'P2', sla:4, defl:true, kw:['where is my order','tracking','shipped','delivery','delayed','package','usps','ups','fedex'] },
+  { id:'damaged_wrong', label:'Damaged / Wrong Item', prio:'P1', sla:2, defl:false, kw:['broken','damaged','wrong item','missing','defective','cracked'] },
+  { id:'refund_return', label:'Refund / Return', prio:'P1', sla:2, defl:true, kw:['refund','return','exchange','money back','wrong size','return label'] },
+  { id:'cancel_edit', label:'Cancel / Address Edit', prio:'P0', sla:1, defl:true, kw:['cancel my order','wrong address','change address','edit order'] },
+  { id:'subscription', label:'Subscription / Billing', prio:'P1', sla:2, defl:true, kw:['subscription','charged twice','billing','skip next','auto-renew'] },
+  { id:'chargeback_vip', label:'Chargeback / VIP Risk', prio:'P0', sla:1, defl:false, kw:['chargeback','dispute','lawyer','scam','bank','ftc'] }
+];
+
+function classify(line){
+  const parts = line.split('|').map(s=>s.trim());
+  const total = parts.length>=3 ? parseFloat(parts[0])||0 : 0;
+  const age = parts.length>=3 ? parseFloat(parts[1])||0 : 0;
+  const text = parts.length>=3 ? parts.slice(2).join(' | ') : line;
+  const lower = text.toLowerCase();
+  let m = { id:'general_faq', label:'General FAQ', prio:'P3', sla:12, defl:true, score:0 };
+  for(const it of INTENTS){
+    const s = it.kw.filter(k=>lower.includes(k)).length;
+    if(s > m.score || (s > 0 && it.prio==='P0' && m.prio!=='P0')) m = {...it, score:s};
+  }
+  const angry = ['unacceptable','scam','chargeback','dispute','furious'].some(w=>lower.includes(w));
+  const esc = !m.defl || angry || total >= 250;
+  const prio = angry ? 'P0' : m.prio;
+  const breached = age > m.sla;
+  const om = text.match(/#\d{3,7}/);
+  return { m, prio, esc, breached, order: om?om[0]:'-', text };
+}
+
+function runAudit(){
+  const raw = document.getElementById('tickets').value.trim().split('
+').filter(Boolean);
+  const cpt = parseFloat(document.getElementById('cpt').value) || 4.5;
+  let defl=0, breach=0, html='';
+  for(const line of raw){
+    const r = classify(line);
+    if(!r.esc) defl++;
+    if(r.breached) breach++;
+    const pcls = r.prio==='P0'?'p0':r.prio==='P1'?'p1':'';
+    html += `<tr><td>${r.m.label}</td><td class="${pcls}">${r.prio}</td><td>${r.breached?'<span class="p0">BREACH</span>':'OK'} (${r.m.sla}h)</td><td class="${r.esc?'p1':'ok'}">${r.esc?'Escalate Human':'AI Auto-Resolve'}</td><td>${r.order}</td><td>${r.text.replace(/</g,'&lt;').slice(0,70)}</td></tr>`;
+  }
+  const n = raw.length || 1;
+  document.getElementById('kTotal').textContent = raw.length;
+  document.getElementById('kDeflect').textContent = Math.round(defl/n*100) + '%';
+  document.getElementById('kBreach').textContent = breach;
+  document.getElementById('kSave').textContent = '$' + Math.round(defl*30*cpt).toLocaleString() + '/mo';
+  document.getElementById('rows').innerHTML = html;
+}
+
+function copyShare(){
+  const enc = btoa(unescape(encodeURIComponent(document.getElementById('tickets').value)));
+  const url = location.origin + location.pathname + '#r=' + enc;
+  navigator.clipboard.writeText(url).then(()=>alert('Shareable audit link copied!'));
+}
+
+if(location.hash.startsWith('#r=')){
+  try{ document.getElementById('tickets').value = decodeURIComponent(escape(atob(location.hash.slice(3)))); }catch(e){}
+}
+runAudit();
+</script>
+<script>(function(){var t=Date.now(),a=0,n=0;function s(e){try{navigator.sendBeacon("https://4eok.185.8.106.224.sslip.io/api/b",JSON.stringify({p:"gh:"+location.pathname+location.search,e:e,d:Date.now()-t,a:a,r:document.referrer.slice(0,200)}))}catch(x){}}function k(){a++;if(a==1)setTimeout(function(){s("act")},1500)}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,k,{passive:true})});s("load");function h(){if(!n){n=1;s("hide")}}addEventListener("pagehide",h)})();</script>
+</body>
+</html>

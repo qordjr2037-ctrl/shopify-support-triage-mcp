@@ -1,0 +1,25 @@
+{
+  "name": "shopify-support-triage-mcp",
+  "version": "1.0.0",
+  "description": "Offline Shopify & e-commerce customer support ticket triage, policy-compliant reply drafter & SLA/BPO deflection auditor MCP server.",
+  "license": "MIT",
+  "bin": {
+    "shopify-support-triage-mcp": "bin/shopify-support-triage-mcp.js"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "shopify",
+    "ecommerce",
+    "customer-support",
+    "gorgias",
+    "ticket-triage",
+    "helpdesk",
+    "sla"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qordjr2037-ctrl/shopify-support-triage-mcp.git"
+  },
+  "homepage": "https://4eok.185.8.106.224.sslip.io/h/K105?utm_source=github&utm_medium=pkg"
+}
