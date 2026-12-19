@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.qordjr2037-ctrl/shopify-support-triage-mcp",
   "title": "ReplyRoom \u2014 Shopify Support Ticket Triage & SLA Auditor MCP",
-  "description": "Offline Shopify & e-commerce support ticket triage, policy-compliant reply drafter & SLA/BPO deflection auditor.",
+  "description": "Offline Shopify support ticket triage, policy reply drafter & SLA/BPO deflection auditor.",
   "repository": {
     "url": "https://github.com/qordjr2037-ctrl/shopify-support-triage-mcp",
     "source": "github"
