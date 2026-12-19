@@ -1,11 +1,14 @@
 # Shopify Support Triage MCP (`shopify-support-triage-mcp`)
 
+> **Free 5-Second Online Shopify Support Triage & WISMO Auditor (No Signup):** [Try Free in Browser ->](https://qordjr2037-ctrl.github.io/shopify-support-triage-mcp/?utm_source=gh-readme) | Looking for a lightweight **Gorgias / Zendesk alternative** for Shopify stores? [Get 5 Free Auto-Drafted Replies ($199/mo Pro) ->](https://4eok.185.8.106.224.sslip.io/h/K105?utm_source=gh-readme)
+
+
 [![Glama MCP Server](https://glama.ai/mcp/servers/@qordjr2037-ctrl/shopify-support-triage-mcp/badge)](https://glama.ai/mcp/servers/@qordjr2037-ctrl/shopify-support-triage-mcp)
 
 Zero-dependency **Model Context Protocol (MCP)** server for Shopify & e-commerce customer support teams (Gorgias / Zendesk / email helpdesks).
 
 - **Free Interactive Web Calculator**: [Shopify Support Queue SLA & BPO Deflection Auditor](https://qordjr2037-ctrl.github.io/shopify-support-triage-mcp/)
-- **Managed 24/7 AI Support Team (ReplyRoom)**: [Start $499/mo Shopify AI Support Team](https://4eok.185.8.106.224.sslip.io/h/K105?utm_source=github&utm_medium=readme)
+- **Managed 24/7 AI Support Team (ReplyRoom)**: [Start $199/mo Shopify AI Support Team](https://4eok.185.8.106.224.sslip.io/h/K105?utm_source=github&utm_medium=readme)
 
 ## Tools
 
