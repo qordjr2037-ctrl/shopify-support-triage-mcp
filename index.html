@@ -58,7 +58,7 @@
   <div class="row">
     <label>Cost/human ticket ($): <input id="cpt" type="number" step="0.5" value="4.5" style="width:70px;padding:6px"></label>
     <button onclick="runAudit(true)">Audit Queue &amp; Calculate Savings</button>
-    <button class="sec" onclick="copyShare()">Copy Shareable Report Link (#r=)</button> <button type="button" class="sec" onclick="vaCopyMdBadge(this)" style="background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;margin-left:6px">Copy Markdown Summary (+#r= Badge)</button>
+    <button class="sec" onclick="vaCopyPlainResult(this)">Copy Audit Result</button> <button class="sec" onclick="copyShare()">Copy Shareable Report Link (#r=)</button> <button type="button" class="sec" onclick="vaCopyMdBadge(this)" style="background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;margin-left:6px">Copy Markdown Summary (+#r= Badge)</button>
   </div>
 </div>
 
@@ -245,10 +245,10 @@ window.vaCopyMdBadge = function(btn) {
 </style>
 <div class="va-mbar" role="region" aria-label="1-Tap Mobile Actions">
   <button type="button" class="va-m-run" onclick="try{runAudit(true);}catch(_){}window.__vaBeacon&&window.__vaBeacon('act');var el=document.querySelector('#out,#results,.results,table,pre');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});">&#9889; 1-Tap Audit</button>
-  <button type="button" class="va-m-free" onclick="var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}">&#128196; Free 5s Report</button>
+  <button type="button" class="va-m-free" onclick="window.__vaBeacon&&window.__vaBeacon('cta_click');var b=document.querySelector('form[action*=&quot;/order&quot;] button[name=&quot;plan&quot;][value=&quot;free&quot;]');if(b){b.click();}else{var f=document.querySelector('form[action*=&quot;/order&quot;]');if(f)f.submit();}">&#128196; Free 5s Report</button>
   <button type="button" class="va-m-shr" onclick="try{copyShare();}catch(_){}window.__vaBeacon&&window.__vaBeacon('share_link');">&#128279; #r=</button>
 </div>
-<script data-va-oneclick="v1">
+<script data-va-oneclick="v2">
 (function(){
   var BOT_RE = /Edge\/1[2-8]\.|HeadlessChrome|sr-malware-detection/i;
   var DEFAULTS = {
@@ -331,6 +331,7 @@ window.vaCopyMdBadge = function(btn) {
         if (el.hasAttribute('required')) el.removeAttribute('required');
         var nm = (el.getAttribute('name') || '').trim();
         if (!nm) continue;
+        if (nm === 'website') { el.value = ''; continue; }
         if (el.type === 'checkbox' && nm === 'consent') {
           el.checked = true;
           continue;
@@ -342,7 +343,7 @@ window.vaCopyMdBadge = function(btn) {
               el.value = live;
             } else if (DEFAULTS[nm]) {
               el.value = DEFAULTS[nm];
-            } else if (nm !== 'email' && nm !== 'plan') {
+            } else if (nm !== 'email' && nm !== 'plan' && nm !== 'website') {
               el.value = live || 'Sample audit payload';
             }
           }
@@ -385,6 +386,19 @@ window.vaCopyMdBadge = function(btn) {
     bindAll();
   }
 })();
+</script>
+<script>
+window.vaCopyPlainResult = function(btn) {
+  try {
+    var rows = Array.from(document.querySelectorAll('#rows tr')).map(function(tr){
+      return Array.from(tr.querySelectorAll('td')).map(function(td){ return td.textContent.trim(); }).join(' | ');
+    });
+    var summary = 'Shopify Triage Audit: ' + (document.getElementById('kTotal')||{}).textContent + ' tickets, ' + (document.getElementById('kDeflect')||{}).textContent + ' AI deflectable, ' + (document.getElementById('kBreach')||{}).textContent + ' SLA breaches, ' + (document.getElementById('kSave')||{}).textContent + ' est. savings\n' + rows.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(summary);
+    if (window.__vaBeacon) window.__vaBeacon('copy_result');
+    if (btn) { var old = btn.textContent; btn.textContent = 'Copied Result!'; setTimeout(function(){ btn.textContent = old; }, 2000); }
+  } catch(e) {}
+};
 </script>
 </body>
 </html>
